@@ -1,8 +1,42 @@
-@model FastBite.Models.Viewmodels.CategoryAndSubCategoryModel
-@using FastBite.Extensions
-
+@model FastBite.Models.Viewmodel.CategoryAndSubCategoryModel
 
 @{
-    ViewData["Title"] = "Create";
-     Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Edit SubCategory";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h1>Edit SubCategory</h1>
+
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="subCategory.Id" />
+            <div class="form-group">
+                <label asp-for="SelectedCategoryId" class="control-label"></label>
+                <select asp-for="SelectedCategoryId"
+                    asp-items="@(new SelectList(Model.categoryList, "Id", "Name", Model.SelectedCategoryId))"
+                    class="form-control">
+                    <option value="">-- Select Category --</option>
+                </select>
+                <span asp-validation-for="SelectedCategoryId" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="subCategory.Name" class="control-label"></label>
+                <input asp-for="subCategory.Name" class="form-control" />
+                <span asp-validation-for="subCategory.Name" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Update" class="btn btn-primary" />
+                <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
 }
